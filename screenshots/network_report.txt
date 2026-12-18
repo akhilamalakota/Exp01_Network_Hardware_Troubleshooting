@@ -1,0 +1,144 @@
+COMPUTER NETWORKS LAB - EXPERIMENT 1
+Network Hardware Identification and Troubleshooting Report
+==============================================================
+Generated : 2026-12-18 15:13:49
+System    : Windows 11
+
+HARDWARE IDENTIFICATION
+--------------------------------------------------------------
+NIC (Network Interface Card)     : Provides a wired/wireless network interface to a computer.
+Network switch                   : Connects multiple devices in the same LAN.
+Router                           : Connects different networks and provides Internet access.
+Ethernet cable (Cat5e/Cat6)      : Carries data between computers, switches and routers.
+Computer with Windows 10/11      : Used to inspect hardware and run diagnostic commands.
+Command Prompt (CMD)             : Used to run network configuration and diagnostic commands.
+
+DIAGNOSTIC COMMAND OUTPUT
+--------------------------------------------------------------
+
+$ ipconfig /all
+# ipconfig /all - detailed adapter configuration
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : akhiii?
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Wireless LAN adapter Wi-Fi 4:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Realtek 8852BE-VT Wireless LAN WiFi 6 PCI-E NIC #4
+   Physical Address. . . . . . . . . : 52-2E-91-5C-88-22
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Wi-Fi 5:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Realtek 8852BE-VT Wireless LAN WiFi 6 PCI-E NIC #5
+   Physical Address. . . . . . . . . : 56-2E-91-5C-88-22
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Wireless LAN adapter Wi-Fi:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Realtek 8852BE-VT Wireless LAN WiFi 6 PCI-E NIC
+   Physical Address. . . . . . . . . : 50-2E-91-5C-88-22
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 172.19.31.145(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.192.0
+   Lease Obtained. . . . . . . . . . : 18 December 2026 10:55:36 AM
+   Lease Expires . . . . . . . . . . : 18 December 2026 03:34:48 PM
+   Default Gateway . . . . . . . . . : 172.19.0.1
+   DHCP Server . . . . . . . . . . . : 172.19.0.1
+   DNS Servers . . . . . . . . . . . : 8.8.8.8
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+Ethernet adapter Bluetooth Network Connection:
+
+   Media State . . . . . . . . . . . : Media disconnected
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Bluetooth Device (Personal Area Network)
+   Physical Address. . . . . . . . . : 50-2E-91-5C-88-23
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+
+Ethernet adapter vEthernet (WSL (Hyper-V firewall)):
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Hyper-V Virtual Ethernet Adapter
+   Physical Address. . . . . . . . . : 00-15-5D-F1-61-7A
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::b9af:1c93:16e7:ab3c%43(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 172.18.224.1(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.240.0
+   Default Gateway . . . . . . . . . : 
+   DHCPv6 IAID . . . . . . . . . . . : 721425757
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-30-68-60-ED-0C-37-96-31-B4-BD
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+$ getmac
+# getmac - MAC addresses of interfaces
+Physical Address    Transport Name                                            
+=================== ==========================================================
+50-2E-91-5C-88-23   Media disconnected                                        
+50-2E-91-5C-88-22   \Device\Tcpip_{CD696741-F1A4-4882-BDEB-B9F06A6EBC26}
+
+$ ping -n 2 127.0.0.1
+# ping 127.0.0.1 - local TCP/IP stack
+Pinging 127.0.0.1 with 32 bytes of data:
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+Reply from 127.0.0.1: bytes=32 time<1ms TTL=128
+
+Ping statistics for 127.0.0.1:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+$ ping -n 2 192.168.1.1
+# ping 192.168.1.1 - default gateway (example)
+Pinging 192.168.1.1 with 32 bytes of data:
+Request timed out.
+Request timed out.
+
+Ping statistics for 192.168.1.1:
+    Packets: Sent = 2, Received = 0, Lost = 2 (100% loss),
+
+$ ping -n 2 8.8.8.8
+# ping 8.8.8.8 - external reachability
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=38ms TTL=115
+Reply from 8.8.8.8: bytes=32 time=48ms TTL=115
+
+Ping statistics for 8.8.8.8:
+    Packets: Sent = 2, Received = 2, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 38ms, Maximum = 48ms, Average = 43ms
+
+$ nslookup google.com
+# nslookup google.com - DNS resolution
+Server:  dns.google
+Address:  8.8.8.8
+
+Name:    google.com
+Addresses:  2404:6800:4000:1017::64
+	  2404:6800:4000:1017::8a
+	  2404:6800:4000:1017::71
+	  2404:6800:4000:1017::8b
+	  192.178.193.139
+	  192.178.193.100
+	  192.178.193.101
+	  192.178.193.113
+	  192.178.193.102
+	  192.178.193.138
+
+Non-authoritative answer:
+
+Report saved to network_report.txt
